@@ -146,13 +146,13 @@
   },
   {
     "pname": "Microsoft.NET.Sdk.WebAssembly.Pack",
-    "version": "10.0.14",
-    "hash": "sha256-Nk+UOdbUm0t2f948USY7ZKaNE75tB9KKiD1WKDwiBl0="
+    "version": "10.0.15",
+    "hash": "sha256-SG7Lm2JhE47CcA7zMwHj2CNtsjDyiNr7HB+QtRUwZOU="
   },
   {
     "pname": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm",
-    "version": "10.0.14",
-    "hash": "sha256-hp7CV8VJx9N2e1ZJFGtwdc5FqUw0w2MY5xqCLr2qDCM="
+    "version": "10.0.15",
+    "hash": "sha256-n8q1/OvtWLU78bYK2QClUORkmGhNcsh3jkxvSFGmZ7c="
   },
   {
     "pname": "SixLabors.ImageSharp",
