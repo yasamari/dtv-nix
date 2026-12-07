@@ -1,0 +1,30 @@
+diff --git a/b25-sys/Cargo.toml b/b25-sys/Cargo.toml
+--- a/b25-sys/Cargo.toml
++++ b/b25-sys/Cargo.toml
+@@ -22,8 +22,8 @@
+ cbc-mac = { version = "^0.1.1", optional = true }
+ tail_cbc = { version = "^0.1.2", optional = true }
+ 
+-cryptography-00 = { git = "https://github.com/kazuki0824/cryptographies-reference.git", optional = true }
+-cryptography-40 = { git = "https://github.com/kazuki0824/cryptographies-reference.git", optional = true }
++cryptography-00 = { path = "@cryptographiesReference@/block00", optional = true }
++cryptography-40 = { path = "@cryptographiesReference@/block40", optional = true }
+ #cryptography-00 = { path = "../../cryptographies-b25/block00", optional = true }
+ #cryptography-40 = { path = "../../cryptographies-b25/block40", optional = true }
+ # tail_cbc 0.1.2 specifies cipher = ">=0.4.3" with no upper bound, which pulls in
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -401,12 +401,10 @@
+ [[package]]
+ name = "cryptography-00"
+ version = "0.1.0"
+-source = "git+https://github.com/kazuki0824/cryptographies-reference.git#0c321a9dba726d9bfe9c9829cca1b5b59ae83381"
+ 
+ [[package]]
+ name = "cryptography-40"
+ version = "0.1.0"
+-source = "git+https://github.com/kazuki0824/cryptographies-reference.git#0c321a9dba726d9bfe9c9829cca1b5b59ae83381"
+ 
+ [[package]]
+ name = "ctrlc"
