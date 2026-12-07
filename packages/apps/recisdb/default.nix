@@ -37,17 +37,17 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "recisdb";
-  version = "1.3.2";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "kazuki0824";
     repo = "recisdb-rs";
     rev = version;
     fetchSubmodules = true;
-    hash = "sha256-FMnr/sVvJQ5aQRX/DXqjmIAfA3Bd3U4cNUC0I/ahlmo=";
+    hash = "sha256-/xYNo57jVHLbKY/t2cZgy7EQ+YyZzVkQL9buV0c7jS4=";
   };
 
-  cargoHash = "sha256-kWRQpHwXvsA9uCuu7LFrIHIByxzvfx8PvX3IRyTqgh4=";
+  cargoHash = "sha256-ai/WRnuzMYa9jfga7ZSifE7CSybO7UyqxAaCR/5v2u4=";
 
   inherit cargoPatches;
 
