@@ -2,8 +2,6 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  fetchzip,
-  writeText,
   cmake,
   pkg-config,
   pcsclite,
@@ -12,29 +10,6 @@
   nix-update-script,
   ...
 }:
-let
-  # kazuki0824/cryptographies-reference was made private upstream. The exact
-  # revision used by recisdb is still available in the Software Heritage archive.
-  cryptographiesReference = fetchzip {
-    name = "cryptographies-reference";
-    url = "https://archive.softwareheritage.org/api/1/vault/flat/swh:1:dir:25c396cba41e0f85e7260c5cc25fbeb5f4ef7717/raw/";
-    extension = "tar.gz";
-    hash = "sha256-JnoAGUxaJPLW1lIKoce5Djly6rZXYw8Yck9nqr8iRP8=";
-    curlOptsList = [
-      "--user-agent"
-      "dtv-nix (https://github.com/kazuki0824/recisdb-rs)"
-    ];
-  };
-
-  # Replace the now-private git dependency with the archived copy above.
-  cargoPatches = [
-    (writeText "recisdb-cryptographies-reference.patch" (
-      lib.replaceStrings [ "@cryptographiesReference@" ] [ "${cryptographiesReference}" ] (
-        builtins.readFile ./cryptographies-reference.patch
-      )
-    ))
-  ];
-in
 rustPlatform.buildRustPackage rec {
   pname = "recisdb";
   version = "1.4.0";
@@ -44,12 +19,10 @@ rustPlatform.buildRustPackage rec {
     repo = "recisdb-rs";
     rev = version;
     fetchSubmodules = true;
-    hash = "sha256-/xYNo57jVHLbKY/t2cZgy7EQ+YyZzVkQL9buV0c7jS4=";
+    hash = "sha256-mRcKH7I4AsIMjxauyu+AIIer8+IF963J5kZ79lYaNoQ=";
   };
 
-  cargoHash = "sha256-ai/WRnuzMYa9jfga7ZSifE7CSybO7UyqxAaCR/5v2u4=";
-
-  inherit cargoPatches;
+  cargoHash = "sha256-30jsf3ZP23/3QGMp/3M5Zpf8dUnbMMYtmFESdFP5OKE=";
 
   buildAndTestSubdir = "recisdb-rs";
   cargoBuildFeatures = [ "dvb" ];
