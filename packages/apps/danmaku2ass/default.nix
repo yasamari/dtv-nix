@@ -9,13 +9,13 @@
 }:
 stdenvNoCC.mkDerivation rec {
   pname = "danmaku2ass";
-  version = "0-unstable-2024-08-28";
+  version = "0-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "m13253";
     repo = "danmaku2ass";
-    rev = "ced881747670c2eb1c0dbd292c2a567f444b056a";
-    hash = "sha256-yhfioN3/E46vFU1xT68OEM2OymBsB5XI+8WdotD745o=";
+    rev = "0f028e135f3b83ae7ab52826b5b1c147ffd5f786";
+    hash = "sha256-ffjkQjV42vcBDDrw9EUCDS7vlVA0pI6JtjAvK7n6jxI=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
