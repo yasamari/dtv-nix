@@ -35,13 +35,12 @@ REV="$(jq -r '.nodes.nixpkgs.locked.rev' "$ROOT/flake.lock")"
 PINNED="github:nixos/nixpkgs/$REV"
 
 echo "==> [1/3] regenerating base deps.json via passthru.fetch-deps" >&2
-# Each split dotnet package harvests only its own closure, so run all four
-# generators and merge the results. Explicit output files are required: under
-# flakes the scripts' wired default output points into the Nix store.
-for pkg in amatsukaze-server-cli amatsukaze-script-command amatsukaze-add-task; do
-  nix build ".#$pkg.passthru.fetch-deps" -o "$TMPDIR/fetch-deps-$pkg"
-  "$TMPDIR/fetch-deps-$pkg" "$TMPDIR/base-$pkg.json"
-done
+# The combined dotnet derivation includes ServerCLI, ScriptCommand, and
+# AddTask, so a single fetch-deps run harvests all three closures. An explicit
+# output path is required because under flakes the wired default points into
+# the Nix store.
+nix build '.#amatsukaze.passthru.dotnet.passthru.fetch-deps' -o "$TMPDIR/fetch-deps"
+"$TMPDIR/fetch-deps" "$TMPDIR/base.json"
 
 echo "==> [2/3] restoring AmatsukazeWebUI separately (no --runtime)" >&2
 nix build '.#amatsukaze.src' --no-link --print-out-paths --out-link "$TMPDIR/src-link" >/dev/null
@@ -69,7 +68,7 @@ jq --argjson sdk "$sdkPacks" -s '
   | map(select((.pname + "|" + .version) as $k | ($sdk | index($k) | not)))
   | unique_by(.pname + "|" + .version)
   | sort_by(.pname)' \
-  "$TMPDIR"/base-*.json "$TMPDIR/webui-deps.json" > "$TMPDIR/deps.json.new"
+  "$TMPDIR/base.json" "$TMPDIR/webui-deps.json" > "$TMPDIR/deps.json.new"
 mv "$TMPDIR/deps.json.new" "$PKGDIR/deps.json"
 
 echo "==> done. Review with: git diff --stat $PKGDIR/deps.json" >&2

@@ -2,17 +2,20 @@
   lib,
   callPackage,
   buildDotnetModule,
-  ...
 }:
 let
-  common = callPackage ../amatsukaze/common.nix { };
+  common = callPackage ./common.nix { };
 in
 buildDotnetModule {
   pname = "amatsukaze-webui";
-  inherit (common) version src;
+  inherit (common)
+    version
+    src
+    nugetDeps
+    dotnetBuildFlags
+    ;
 
   projectFile = "AmatsukazeWebUI/AmatsukazeWebUI.csproj";
-  nugetDeps = ../amatsukaze/deps.json;
 
   dotnet-sdk = common.dotnetSdk;
   dotnet-runtime = common.dotnetRuntime;
@@ -40,11 +43,6 @@ buildDotnetModule {
 
     runHook postConfigure
   '';
-
-  dotnetBuildFlags = [
-    "-p:ContinuousIntegrationBuild=true"
-    "-p:Deterministic=true"
-  ];
 
   # Publish exactly like upstream's nested PublishWebUI step does
   # (`dotnet publish -c Release -o <dir>` with no extra flags): the hook's

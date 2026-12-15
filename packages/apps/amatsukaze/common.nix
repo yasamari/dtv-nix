@@ -16,6 +16,11 @@ let
 
   dotnetSdk = dotnetCorePackages.sdk_10_0;
   dotnetRuntime = dotnetCorePackages.aspnetcore_10_0;
+  nugetDeps = ./deps.json;
+  dotnetBuildFlags = [
+    "-p:ContinuousIntegrationBuild=true"
+    "-p:Deterministic=true"
+  ];
 
   mesonVersionPatch = ''
     substituteInPlace meson.build \
@@ -38,6 +43,8 @@ in
     src
     dotnetSdk
     dotnetRuntime
+    nugetDeps
+    dotnetBuildFlags
     mesonVersionPatch
     dotnetVersionPatch
     ;

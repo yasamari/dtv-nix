@@ -147,7 +147,7 @@ jobs:
 
           case "$PKG" in
             amatsukaze)
-              attrs=(amatsukaze amatsukaze-server-cli amatsukaze-script-command amatsukaze-add-task amatsukaze-native amatsukaze-webui)
+              attrs=(amatsukaze amatsukaze-add-task)
               ;;
             konomitv)
               attrs=(konomitv konomitv-client)

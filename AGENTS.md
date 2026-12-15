@@ -33,12 +33,13 @@ If these files are later added, treat them as higher priority than this file.
   shared version/source/dotnet helper, `deps.json` is the shared NuGet lock.
   Regenerate it with `packages/apps/amatsukaze/update-deps.sh` (requires
   network); never hand-edit `deps.json`.
-- Amatsukaze is split per upstream project: `amatsukaze-server-cli`,
-  `amatsukaze-script-command`, `amatsukaze-add-task` (framework-dependent
-  dotnet builds sharing `deps.json`), `amatsukaze-native` (meson),
-  `amatsukaze-webui` (Blazor static files), `nicojk_ass`.
-  `amatsukaze` itself is a stdenv assembly of those pieces; keep its
-  `exe_files`/`share` layout and `mainProgram` stable for the NixOS module.
+- Internal Amatsukaze build pieces live inside `packages/apps/amatsukaze/`
+  (`dotnet.nix` for ServerCLI/ScriptCommand/AddTask, `native.nix` for meson,
+  `webui.nix` for Blazor static files) and are exposed via `amatsukaze.passthru`.
+  `add-task.nix` is additionally exposed in `overlay.nix` as `amatsukaze-add-task`
+  for standalone (including `aarch64-linux`) use. `amatsukaze` itself is a stdenv
+  assembly of those pieces plus `nicojk_ass`; keep its `exe_files`/`share` layout
+  and `mainProgram` stable for the NixOS module.
 - `packages/<name>/default.nix`: package derivations and wrappers.
 - `modules/nixos/*.nix`: NixOS service modules.
 - `modules/nixos/edcb/default.nix`: EDCB module directory form.

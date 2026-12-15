@@ -3,35 +3,31 @@
   callPackage,
   buildDotnetModule,
   makeWrapper,
-  ...
 }:
 let
-  common = callPackage ../amatsukaze/common.nix { };
+  common = callPackage ./common.nix { };
 in
 buildDotnetModule {
   pname = "amatsukaze-add-task";
-  inherit (common) version src;
+  inherit (common)
+    version
+    src
+    nugetDeps
+    dotnetBuildFlags
+    ;
 
   projectFile = "AmatsukazeAddTask/AmatsukazeAddTask.csproj";
-  nugetDeps = ../amatsukaze/deps.json;
 
   dotnet-sdk = common.dotnetSdk;
   dotnet-runtime = common.dotnetRuntime;
 
   enableParallelBuilding = false;
-
   selfContainedBuild = false;
-
   dontDotnetFixup = true;
 
   nativeBuildInputs = [ makeWrapper ];
 
   postPatch = common.dotnetVersionPatch;
-
-  dotnetBuildFlags = [
-    "-p:ContinuousIntegrationBuild=true"
-    "-p:Deterministic=true"
-  ];
 
   postInstall = ''
     makeWrapper "$out/lib/amatsukaze-add-task/AmatsukazeAddTask" "$out/bin/AmatsukazeAddTask" \

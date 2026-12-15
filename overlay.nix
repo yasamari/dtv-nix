@@ -11,11 +11,7 @@ in
   # apps
   akebi = final.callPackage ./packages/apps/akebi { };
   amatsukaze = final.callPackage ./packages/apps/amatsukaze { };
-  amatsukaze-add-task = final.callPackage ./packages/apps/amatsukaze-add-task { };
-  amatsukaze-native = final.callPackage ./packages/apps/amatsukaze-native { };
-  amatsukaze-script-command = final.callPackage ./packages/apps/amatsukaze-script-command { };
-  amatsukaze-server-cli = final.callPackage ./packages/apps/amatsukaze-server-cli { };
-  amatsukaze-webui = final.callPackage ./packages/apps/amatsukaze-webui { };
+  amatsukaze-add-task = final.callPackage ./packages/apps/amatsukaze/add-task.nix { };
   chapter_exe = final.callPackage ./packages/apps/chapter_exe { };
   edcb = final.callPackage ./packages/apps/edcb { };
   edcb-material-webui = final.callPackage ./packages/apps/edcb-material-webui { };

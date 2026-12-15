@@ -16,8 +16,7 @@
   freetype,
 }:
 let
-  avisynthplusCuda = avisynthplus-cuda;
-  common = callPackage ../amatsukaze/common.nix { };
+  common = callPackage ./common.nix { };
   inherit (common)
     version
     src
@@ -42,7 +41,7 @@ stdenv.mkDerivation {
     libjpeg_turbo
     openssl
     zlib
-    avisynthplusCuda
+    avisynthplus-cuda
     libaribcaption
     fontconfig.dev
     freetype.dev
