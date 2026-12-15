@@ -17,7 +17,6 @@ in
   amatsukaze-server-cli = final.callPackage ./packages/apps/amatsukaze-server-cli { };
   amatsukaze-webui = final.callPackage ./packages/apps/amatsukaze-webui { };
   chapter_exe = final.callPackage ./packages/apps/chapter_exe { };
-  danmaku2ass = final.callPackage ./packages/apps/danmaku2ass { };
   edcb = final.callPackage ./packages/apps/edcb { };
   edcb-material-webui = final.callPackage ./packages/apps/edcb-material-webui { };
   isdbscanner = final.callPackage ./packages/apps/isdbscanner { };

@@ -36,7 +36,7 @@ If these files are later added, treat them as higher priority than this file.
 - Amatsukaze is split per upstream project: `amatsukaze-server-cli`,
   `amatsukaze-script-command`, `amatsukaze-add-task` (framework-dependent
   dotnet builds sharing `deps.json`), `amatsukaze-native` (meson),
-  `amatsukaze-webui` (Blazor static files), `danmaku2ass` (script).
+  `amatsukaze-webui` (Blazor static files), `nicojk_ass`.
   `amatsukaze` itself is a stdenv assembly of those pieces; keep its
   `exe_files`/`share` layout and `mainProgram` stable for the NixOS module.
 - `packages/<name>/default.nix`: package derivations and wrappers.

@@ -8,7 +8,6 @@
   amatsukaze-add-task,
   amatsukaze-native,
   amatsukaze-webui,
-  danmaku2ass,
   nicojk_ass,
   ffmpeg_6,
   x264,
@@ -117,10 +116,6 @@ stdenv.mkDerivation {
     mkdir -p "$shareDir/scripts"
     cp -a scripts/. "$shareDir/scripts/"
     cp -a "${joinLogoScp}/share/join_logo_scp/JL" "$shareDir/JL"
-
-    cp -a "${danmaku2ass}/share/danmaku2ass/danmaku2ass.py" "$shareDir/scripts/"
-    chmod +x "$shareDir/scripts/danmaku2ass.py"
-    ln -s "$shareDir/scripts/danmaku2ass.py" "$out/bin/danmaku2ass.py"
 
     # 1.1.1.7 dropped scripts/nicojk_ass.py; the CLI now looks for a
     # nicojk_ass executable next to itself (exe_files/nicojk_ass).
