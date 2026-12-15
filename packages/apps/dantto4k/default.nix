@@ -11,14 +11,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dantto4k";
-  version = "1.0.2";
+  version = "1.0.3";
 
   src = fetchFromGitHub {
     owner = "nekohkr";
     repo = "dantto4k";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-dl8WkJ7IUL9fFIB5jtu2fVBKmYdXzBruHR3YJugJ6vg=";
+    hash = "sha256-SaPKHNWXU5iBDL85ugV5pAFtpd2cFl+CCWKSzqppsZY=";
   };
 
   nativeBuildInputs = [ pkg-config ];
