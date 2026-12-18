@@ -57,7 +57,6 @@ in
   tsreplace = final.callPackage ./packages/ts/tsreplace { };
 
   # tuners
-  bondriver_linuxmirakc = final.callPackage ./packages/tuners/bondriver_linuxmirakc { };
   bondriver_linuxmirakurunbs4k = final.callPackage ./packages/tuners/bondriver_linuxmirakurunbs4k { };
   ifd-px4 = final.callPackage ./packages/tuners/ifd-px4 { };
   it930x-firmware = final.callPackage ./packages/tuners/it930x-firmware { };

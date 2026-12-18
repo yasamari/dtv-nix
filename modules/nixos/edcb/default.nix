@@ -256,11 +256,11 @@ in
       default = { };
       example = lib.literalExpression ''
         {
-          BonDriver_LinuxMirakc_T = {
-            soFile = "''${pkgs.bondriver_linuxmirakc}/lib/edcb/BonDriver_LinuxMirakc.so";
+          BonDriver_LinuxMirakurunBS4K = {
+            soFile = "''${pkgs.bondriver_linuxmirakurunbs4k}/lib/edcb/BonDriver_LinuxMirakurunBS4K.so";
             settings.GLOBAL.PRIORITY = 9;
-            tunerName = "LinuxMirakc";
-            chSet4File = ./BonDriver_LinuxMirakc_T.ChSet4.txt;
+            tunerName = "LinuxMirakurunBS4K";
+            chSet4File = ./BonDriver_LinuxMirakurunBS4K.ChSet4.txt;
           };
         }
       '';
