@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation rec {
   pname = "mvtools";
-  version = "2.7.49";
+  version = "2.7.50";
 
   src = fetchFromGitHub {
     owner = "pinterf";
     repo = "mvtools";
     tag = version;
-    hash = "sha256-5qsLD42OpfLt/sX/ZUsRsBECn2omaA3YqB+fqlB/8ug=";
+    hash = "sha256-WnFPjeSdd/lhdJjUXsZrtmYVEVKVcF8GLnovGU69GQE=";
   };
 
   nativeBuildInputs = [ cmake ];
