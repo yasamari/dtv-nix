@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
     repo = "recisdb-rs";
     rev = version;
     fetchSubmodules = true;
-    hash = "sha256-mRcKH7I4AsIMjxauyu+AIIer8+IF963J5kZ79lYaNoQ=";
+    hash = "sha256-Zl7dQkpKLvLL6b5971IRnkPimmSgNj0eu5PXtSFCkzw=";
   };
 
   cargoHash = "sha256-30jsf3ZP23/3QGMp/3M5Zpf8dUnbMMYtmFESdFP5OKE=";
