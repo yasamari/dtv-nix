@@ -18,13 +18,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "edcb";
-  version = "0-unstable-2026-11-28";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "tkntrec";
     repo = "EDCB";
-    rev = "a2694ebfda2eac1e1c948810f0cd6c36bd429455";
-    hash = "sha256-EZug6sUCwlYUe1A7rb/UHp6fr1SHZTnVGQv/sBwf6v4=";
+    rev = "663a88edffb408e1574d248d418703c184864e91";
+    hash = "sha256-9UL5cuNtJTfe+/4a8iX7sZ+OOjASTyzsdbTI1p1AFQQ=";
   };
 
   strictDeps = true;
