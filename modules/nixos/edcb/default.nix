@@ -257,7 +257,7 @@ in
       example = lib.literalExpression ''
         {
           BonDriver_LinuxMirakurunBS4K = {
-            soFile = "''${pkgs.bondriver_linuxmirakurunbs4k}/lib/edcb/BonDriver_LinuxMirakurunBS4K.so";
+            soFile = "/path/to/BonDriver_LinuxMirakurunBS4K.so";
             settings.GLOBAL.PRIORITY = 9;
             tunerName = "LinuxMirakurunBS4K";
             chSet4File = ./BonDriver_LinuxMirakurunBS4K.ChSet4.txt;
