@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = konomitvSrc + "/client/yarn.lock";
-    hash = "sha256-yY+N7rcTKYNVx7HGxA3HWbEKFBJXHh2LRIDgbM3/oW8=";
+    hash = "sha256-qYF7Md/Y0k0o/syED+eDZ3h7h5qZwWdZ/GK0U+yEnKY=";
   };
 
   installPhase = ''
