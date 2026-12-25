@@ -64,7 +64,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "qsvenc";
-  version = "8.40";
+  version = "8.41";
 
   hardeningDisable = [ "all" ];
 
@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
     owner = "rigaya";
     repo = "QSVEnc";
     tag = version;
-    hash = "sha256-IhXdyfFGzgf3ZV3MTMXNIqy1wn9B1tRymjJioNpLWc0=";
+    hash = "sha256-DTKBehPUEDThwhGwMtoTXK16ZXttr2v6tRF7/yHnKdU=";
     fetchSubmodules = true;
   };
 
