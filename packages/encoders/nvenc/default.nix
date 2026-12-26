@@ -25,7 +25,7 @@
 }:
 stdenv.mkDerivation rec {
   pname = "nvenc";
-  version = "9.44";
+  version = "9.45";
 
   hardeningDisable = [ "all" ];
 
@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
     owner = "rigaya";
     repo = "NVEnc";
     tag = version;
-    hash = "sha256-32ZyD+D97W1jejcI24pWNMZi53CNFQ31r9Zig1CheNM=";
+    hash = "sha256-Yg7l4wzrjy+3DZvP6bs6tTIPLqGwNZH2k60lsioimJU=";
     fetchSubmodules = true;
   };
 
