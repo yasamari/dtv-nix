@@ -38,6 +38,12 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Refresh Amatsukaze dependencies
+        if: steps.update.outputs.changed == 'true'
+        env:
+          NIX_CONFIG: access-tokens = github.com=${{ github.token }}
+        run: bash ./packages/apps/amatsukaze/update-deps.sh
+
       - name: Evaluate flake outputs
         if: steps.update.outputs.changed == 'true'
         run: nix flake show --all-systems
@@ -48,7 +54,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add flake.lock
+          git add flake.lock packages/apps/amatsukaze/deps.json
           git commit -m "flake.lock を更新"
           git pull --rebase origin main
           git push origin main
