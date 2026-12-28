@@ -68,6 +68,23 @@ let
     lib.mapAttrsToList installBonDriver enabledBonDrivers
   );
 
+  enabledWritePlugins = lib.filterAttrs (_: plugin: plugin.enable) cfg.writePlugins;
+
+  installWritePlugin =
+    name: plugin:
+    ''
+      install -m 0644 "${plugin.soFile}" "$libDir/${name}.so"
+    ''
+    + lib.optionalString (plugin.settings != null) ''
+      install -m 0644 "${
+        pkgs.writeText "${name}.so.ini" (lib.generators.toINI { } plugin.settings)
+      }" "${stateDir}/${name}.so.ini"
+    '';
+
+  installWritePlugins = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList installWritePlugin enabledWritePlugins
+  );
+
   initializeState = pkgs.writeShellScript "edcb-initialize-state" ''
     set -eu
 
@@ -111,7 +128,13 @@ let
 
     ${postCommandSetup}
 
+    # 宣言から外した WritePlugin が残らないよう、管理対象の Write_*.so を一旦消す
+    # (標準の Write_Default.so は直後の linkEdcbLibs で再配置される)
+    rm -f "$libDir"/Write_*.so
+
     ${linkEdcbLibs}
+
+    ${installWritePlugins}
 
     # 宣言から外した BonDriver が残らないよう、管理対象の BonDriver_* を一旦消す
     rm -f "$libDir"/BonDriver_*
@@ -170,6 +193,37 @@ let
           type = lib.types.nullOr lib.types.path;
           default = null;
           description = "ChSet4.txt として配置するファイル。";
+        };
+      };
+    };
+
+  writePluginModule =
+    { name, ... }:
+    {
+      options = {
+        enable = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "この WritePlugin を配置します。";
+        };
+
+        soFile = lib.mkOption {
+          type = lib.types.path;
+          description = "WritePlugin 本体 (.so) のパス。";
+        };
+
+        settings = lib.mkOption {
+          type = lib.types.nullOr (lib.types.attrsOf (lib.types.attrsOf iniValueType));
+          default = null;
+          example = {
+            SET = {
+              Size = 65536;
+            };
+          };
+          description = ''
+            `${name}.so.ini` の内容 (INI 形式に変換され、`${stateDir}/${name}.so.ini` に配置されます)。
+            `null` の場合は Nix 側では上書きしません。
+          '';
         };
       };
     };
@@ -269,6 +323,25 @@ in
       '';
     };
 
+    writePlugins = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.submodule writePluginModule);
+      default = { };
+      example = lib.literalExpression ''
+        {
+          Write_SubOnly = {
+            soFile = "/path/to/Write_SubOnly.so";
+            settings.SET = {
+              Size = 65536;
+              FilterEitSchedule = 1;
+            };
+          };
+        }
+      '';
+      description = ''
+        EDCB に配置する録画出力プラグイン (WritePlugin)。属性名がプラグイン名 (`Write_` で始まる、拡張子なし) になります。
+      '';
+    };
+
     chSet5File = lib.mkOption {
       type = lib.types.nullOr lib.types.path;
       default = null;
@@ -277,18 +350,35 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = lib.concatLists (
-      lib.mapAttrsToList (name: drv: [
-        {
-          assertion = lib.hasPrefix "BonDriver_" name;
-          message = "services.edcb.bonDrivers.${name}: BonDriver 名は `BonDriver_` で始まる必要があります。";
-        }
-        {
-          assertion = drv.chSet4File == null || drv.tunerName != null;
-          message = "services.edcb.bonDrivers.${name}: `chSet4File` を指定する場合は `tunerName` も指定してください。";
-        }
-      ]) enabledBonDrivers
-    );
+    assertions =
+      lib.concatLists (
+        lib.mapAttrsToList (name: drv: [
+          {
+            assertion = lib.hasPrefix "BonDriver_" name;
+            message = "services.edcb.bonDrivers.${name}: BonDriver 名は `BonDriver_` で始まる必要があります。";
+          }
+          {
+            assertion = drv.chSet4File == null || drv.tunerName != null;
+            message = "services.edcb.bonDrivers.${name}: `chSet4File` を指定する場合は `tunerName` も指定してください。";
+          }
+        ]) enabledBonDrivers
+      )
+      ++ lib.concatLists (
+        lib.mapAttrsToList (name: _: [
+          {
+            assertion = lib.hasPrefix "Write_" name;
+            message = "services.edcb.writePlugins.${name}: WritePlugin 名は `Write_` で始まる必要があります。";
+          }
+          {
+            assertion = !(lib.hasSuffix ".so" name);
+            message = "services.edcb.writePlugins.${name}: WritePlugin 名に `.so` 拡張子は含めないでください。";
+          }
+          {
+            assertion = name != "Write_Default";
+            message = "services.edcb.writePlugins.${name}: `Write_Default` は EDCB 標準プラグインのため指定できません。";
+          }
+        ]) enabledWritePlugins
+      );
 
     environment.systemPackages = [ cfg.package ];
 
