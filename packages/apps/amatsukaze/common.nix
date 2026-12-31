@@ -4,13 +4,13 @@
   bash,
 }:
 let
-  version = "1.1.1.10";
+  version = "1.1.2.0";
 
   src = fetchFromGitHub {
     owner = "rigaya";
     repo = "Amatsukaze";
     tag = version;
-    hash = "sha256-eCAAR9ZVeKQddcISzT1/5O1xa56ZPCe9gltf6+hugSc=";
+    hash = "sha256-C6/uk+l84ZpPibSIbM0bsPU8elpxM0j11NtKljwjTtQ=";
     fetchSubmodules = true;
   };
 
