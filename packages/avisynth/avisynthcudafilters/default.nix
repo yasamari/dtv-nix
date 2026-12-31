@@ -13,13 +13,13 @@
 stdenv.mkDerivation rec {
   pname = "avisynthcudafilters";
 
-  version = "0.7.5";
+  version = "0.7.6";
 
   src = fetchFromGitHub {
     owner = "rigaya";
     repo = "AviSynthCUDAFilters";
     tag = version;
-    hash = "sha256-SuP3BIuPeeJWrC0AMO1rJEriNeC+cksARPNXDeRyRYw=";
+    hash = "sha256-rK6UZ5bdhg5wuwUTpRoq3TkX93H7iDXTF33xQ8PQa1M=";
     fetchSubmodules = true;
   };
 
