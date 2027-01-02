@@ -1,11 +1,11 @@
 { fetchFromGitHub, ... }:
 {
-  version = "0.14.1-unstable-2026-12-30";
+  version = "0.14.1-unstable-2027-01-01";
 
   konomitvSrc = fetchFromGitHub {
     owner = "tsukumijima";
     repo = "KonomiTV";
-    rev = "8f1c7d345391034d442a731f643392cf977f2cfd";
-    hash = "sha256-g7lV3XISoiL3OotZLVhi6Z+y6x3dmt3DRjGDFoDNimM=";
+    rev = "7fedb18d5c800a64d74743446ca036d52fa6e46d";
+    hash = "sha256-IjNP5T3Izi3DIezYbVIfKmnRRSAxH5bMI6Tm+Op6DTk=";
   };
 }
