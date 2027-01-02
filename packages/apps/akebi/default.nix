@@ -7,16 +7,16 @@
 }:
 buildGoModule rec {
   pname = "akebi";
-  version = "0-unstable-2025-11-20";
+  version = "0-unstable-2027-01-01";
 
   src = fetchFromGitHub {
     owner = "tsukumijima";
     repo = "Akebi";
-    rev = "8ddba6a29b858567ab286b5d31daebf2ff683e94";
-    hash = "sha256-KLKyVIzEaQNQYaU9NvNLiBqF0igzXZ7tkw7quS8Qzn8=";
+    rev = "529d16849f204705dac9b5ae3a9b25e08ed4f713";
+    hash = "sha256-Nzpmg6LL26m88VEN7uzbHOJowDBEZ9fzLj3v2xJxH90=";
   };
 
-  vendorHash = "sha256-hYdp4RvRU7hhMVXrOAB9aN6RTJplBxWhJi9VNLpQ298=";
+  vendorHash = "sha256-i2gGGuALA1DPyytCC9mQyEO0NoSMsZw6h5I8cgpUqQI=";
   subPackages = [ "https-server" ];
 
   env.CGO_ENABLED = 0;
